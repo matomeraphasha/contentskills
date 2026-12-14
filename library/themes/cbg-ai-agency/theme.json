@@ -1,0 +1,96 @@
+{
+  "id": "cbg-ai-agency",
+  "title": "CBG AI Agency",
+  "extends": "tech",
+  "summary": "CBG AI Agency's house look for faceless and talking-head shorts: deep teal-black ground, frosted glass cards with big rounded corners, one teal accent with soft white type, a gentle glow that fades in, and springy eased motion. Built on Tech (its pieces restyled by this palette), plus branded intro and outro cards and a corner mascot that use the agency's mascot and logo when they are dropped into art/.",
+  "categories": [
+    "overlays",
+    "text",
+    "effects",
+    "transitions",
+    "fonts",
+    "captions",
+    "voiceover",
+    "d3",
+    "three",
+    "lottie"
+  ],
+  "pieceFonts": [
+    "800 20px Montserrat",
+    "900 20px Montserrat",
+    "600 20px \"Inter Tight\"",
+    "800 20px \"Inter Tight\"",
+    "700 20px \"Space Mono\"",
+    "400 20px \"Archivo Black\"",
+    "400 20px Anton"
+  ],
+  "look": {
+    "surface": "#10272a",
+    "ink": "#f4fbfa",
+    "dim": "#93b3b1",
+    "line": "#1d3a3d",
+    "accent": "#1fc8b4",
+    "accent2": "#7fe6d8",
+    "head": "Montserrat",
+    "headWeight": 800,
+    "body": "Inter Tight",
+    "mono": "Space Mono",
+    "card": "glass",
+    "radius": 36,
+    "glow": 0.3
+  },
+  "colors": {
+    "bg": "#071719",
+    "ink": "#04100f",
+    "coal": "#071719",
+    "graphite": "#10272a",
+    "rule": "#1d3a3d",
+    "white": "#f4fbfa",
+    "bone": "#e2f2f0",
+    "dim": "#93b3b1",
+    "mute": "#557371",
+    "signal": "#1fc8b4",
+    "accent": "#1fc8b4",
+    "violet": "#7fe6d8",
+    "mint": "#bff3ec",
+    "amber": "#4fdac9",
+    "rose": "#0f9e8f"
+  },
+  "fonts": {
+    "head": "Montserrat",
+    "sans": "\"Inter Tight\"",
+    "mono": "\"Space Mono\"",
+    "alt": "\"Archivo Black\"",
+    "tall": "Anton"
+  },
+  "series": [
+    "accent",
+    "violet",
+    "mint",
+    "amber",
+    "signal",
+    "rose"
+  ],
+  "radius": {
+    "card": 36,
+    "chip": 22,
+    "cell": 12,
+    "bar": 14,
+    "panel": 30
+  },
+  "glow": {
+    "blur": 14,
+    "strength": 0.3,
+    "soft": 36
+  },
+  "ease": {
+    "spring": 1.7,
+    "settle": 0.5
+  },
+  "frame": {
+    "background": "#071719",
+    "headingFont": "Montserrat",
+    "headingColor": "#f4fbfa"
+  },
+  "demo": "cbg-ai-agency-demo"
+}

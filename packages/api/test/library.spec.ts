@@ -33,7 +33,7 @@ describe('library: built-in', () => {
     const result = await api.library.listThemes();
     if (!result.ok) throw new Error(result.error.message);
     const themes = result.data.themes;
-    expect(themes.filter((theme) => theme.kind === 'theme')).toHaveLength(20);
+    expect(themes.filter((theme) => theme.kind === 'theme')).toHaveLength(21);
     expect(themes.map((theme) => theme.slug)).toEqual(expect.arrayContaining(['glass', 'blank', 'ui/claude', 'shared']));
     expect(themes.every((theme) => theme.source === 'builtin')).toBe(true);
   });
@@ -50,17 +50,23 @@ describe('library: built-in', () => {
   });
 
   it('opens every built-in theme, kit and the shared collection, and each of their categories', async () => {
-    h.as(userA);
-    const listed = await api.library.listThemes();
-    if (!listed.ok) throw new Error(listed.error.message);
-    expect(listed.data.themes.length).toBeGreaterThanOrEqual(24);
-    for (const theme of listed.data.themes) {
-      const opened = await api.library.getTheme({ params: { slug: theme.slug } });
-      expect(opened.status, theme.slug).toBe(200);
-      if (!opened.ok) continue;
-      for (const category of opened.data.categories) {
-        expect((await api.library.listItems({ params: { slug: theme.slug, category: category.id }, query: {} })).status, `${theme.slug}/${category.id}`).toBe(200);
+    // Hundreds of requests: a server of its own, so this walk does not use up the shared one's rate limit (300 a minute).
+    const own = await startHarness();
+    try {
+      own.as(userA);
+      const listed = await own.api.library.listThemes();
+      if (!listed.ok) throw new Error(listed.error.message);
+      expect(listed.data.themes.length).toBeGreaterThanOrEqual(24);
+      for (const theme of listed.data.themes) {
+        const opened = await own.api.library.getTheme({ params: { slug: theme.slug } });
+        expect(opened.status, theme.slug).toBe(200);
+        if (!opened.ok) continue;
+        for (const category of opened.data.categories) {
+          expect((await own.api.library.listItems({ params: { slug: theme.slug, category: category.id }, query: {} })).status, `${theme.slug}/${category.id}`).toBe(200);
+        }
       }
+    } finally {
+      await own.close();
     }
   });
 
